@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#d7e9d0">
+<title>My Kitchen ♡</title>
+<style>
+:root{--bg:#faf8f4;--panel:#fffdf9;--ink:#55483d;--muted:#8a7967;--line:#e8dfd4;--accent:#8b735d;--soft:#f1e9df;--danger:#a85d55}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif}
+header{background:#f3ede3;padding:24px 18px 18px}h1{font-size:27px;margin:0 0 4px}header p{margin:0;color:var(--muted);font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:14px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}.stat{background:#fffdf9;border-radius:13px;padding:12px;text-align:center}.stat b{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted)}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.navbtn,.tab,.chip,button{border:1px solid var(--line);border-radius:11px;background:#fffdf9;color:var(--ink);padding:10px 12px;font-size:13px;cursor:pointer}.navbtn.active,.tab.active{background:var(--soft);border-color:#d9cbbb;color:#705a45;font-weight:700}
+.tabs{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0 16px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}.panel h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:12px}
+label{display:block;font-size:12px;font-weight:650;margin:12px 0 5px}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;font-size:14px}textarea{min-height:100px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.row button{flex:0 0 auto}.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.chip{padding:7px 10px;font-size:12px}
+.primary{background:#806b56;color:white;border-color:#806b56}.danger{color:var(--danger)}.item{border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;background:white}.itemtop{display:flex;justify-content:space-between;gap:10px;align-items:center}.item strong{font-size:15px}.meta{font-size:11px;color:var(--muted);margin-top:6px}.pill{display:inline-block;background:var(--soft);border-radius:20px;padding:3px 8px;font-size:10px;margin:4px 3px 0 0}.empty{padding:22px;text-align:center;color:var(--muted);font-size:13px;background:#f7f3ed;border-radius:12px}
+.hidden{display:none!important}.check{display:flex;align-items:center;gap:8px}.check input{width:auto}.footer{font-size:11px;text-align:center;color:var(--muted);padding:18px}
+@media(min-width:600px){.wrap{padding:20px}.navbtn{padding:13px}}
+
+/* Cozy island-kitchen theme — lightweight CSS only */
+:root{
+ --bg:#f4f6e9;--panel:#fffdf2;--ink:#52634b;--muted:#879078;
+ --line:#dfe7d1;--accent:#7e9b6d;--soft:#e9f0dc;--danger:#b66c62;
+}
+*{box-sizing:border-box}
+body{
+ background:
+  radial-gradient(ellipse at 12% 8%,rgba(214,231,190,.48),transparent 34%),
+  radial-gradient(ellipse at 90% 20%,rgba(249,225,183,.35),transparent 30%),
+  var(--bg);
+ color:var(--ink);
+ font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+ letter-spacing:.015em;
+}
+header{
+ position:relative;overflow:hidden;
+ background:linear-gradient(145deg,#e5efd8 0%,#f5f0d9 62%,#f7ead4 100%);
+ padding:25px 18px 20px;border-bottom:3px solid #d6e2c8;
+}
+header:before,header:after{position:absolute;pointer-events:none;opacity:.72;content:"🫧";font-size:25px;animation:leafDrift 5s ease-in-out infinite}
+header:before{right:12%;top:16px}
+header:after{right:5%;top:62px;font-size:18px;animation-delay:-2.4s}
+h1{font-size:29px;color:#536b4b;text-shadow:0 2px 0 #fff8;margin:0 0 5px;font-weight:900;letter-spacing:.03em}
+header p{color:#75836a;font-size:13px}
+.wrap{max-width:760px;margin:auto;padding:14px}
+.stats{gap:9px}
+.stat{background:rgba(255,255,245,.88);border:1px solid #dce6d0;border-radius:18px;padding:12px;box-shadow:0 3px 0 #dce5d0}
+.stat b{color:#66835b}
+nav{gap:8px}
+.navbtn,.tab,.chip,button{
+ border:1px solid #d9e4ce;border-radius:16px;background:#fffef5;color:#586a50;
+ box-shadow:0 3px 0 #dce5d0;transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+ font-family:inherit;font-weight:700;
+}
+button:active,.navbtn:active,.tab:active,.chip:active{transform:translateY(3px) scale(.97);box-shadow:0 0 0 transparent}
+.navbtn.active,.tab.active{background:#e6efd9;border-color:#bfd2b1;color:#547448;box-shadow:0 3px 0 #cbdcbd}
+.panel{background:rgba(255,254,246,.94);border:1px solid #dce6d0;border-radius:21px;padding:16px;box-shadow:0 4px 0 rgba(205,220,191,.72)}
+.panel h2{color:#5b7651;font-weight:900}
+input,select,textarea{border:1px solid #dce5d3;border-radius:13px;background:#fffef9;color:#53644c;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid #c6d9b8;border-color:#9db88e}
+.primary{background:#83a477;color:#fffef5;border-color:#78976b;box-shadow:0 3px 0 #68885c}
+.danger{color:#ad665d}
+.item{background:#fffef8;border:1px solid #e1e8d8;border-radius:16px}
+.pill{background:#edf3e4;color:#6c835f}
+.empty{background:#f0f4e8;color:#829078;border-radius:16px}
+.footer{color:#89947d}
+#saveToast{
+ position:fixed;z-index:50;left:50%;bottom:24px;transform:translate(-50%,18px) scale(.92);
+ opacity:0;pointer-events:none;background:#fffef2;color:#5d7952;border:1px solid #d8e5cc;
+ border-radius:999px;padding:12px 19px;box-shadow:0 5px 0 #dce6d0,0 10px 25px #66734a22;
+ font-weight:800;white-space:nowrap;
+}
+#saveToast.show{animation:toastPop 1.45s ease both}
+#loadingOverlay{
+ position:fixed;inset:0;z-index:60;background:rgba(245,247,235,.88);
+ display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;
+ transition:opacity .2s ease;
+}
+#loadingOverlay.hidden{display:none!important}
+.loadingCritter{font-size:42px;animation:critterHop .62s ease-in-out infinite alternate}
+.loadingText{font-size:13px;color:#6f825f;font-weight:800}
+@keyframes leafDrift{0%,100%{transform:translate(0,0) rotate(-8deg)}50%{transform:translate(-10px,8px) rotate(15deg)}}
+@keyframes toastPop{0%{opacity:0;transform:translate(-50%,18px) scale(.88)}18%,78%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-5px) scale(.98)}}
+@keyframes critterHop{from{transform:translateY(0) rotate(-7deg)}to{transform:translateY(-12px) rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Original cozy island-life game atmosphere */
+:root{
+  --bg:#eaf0df;--panel:#fffdf0;--ink:#59694d;--muted:#8b9278;
+  --line:#d9e3c9;--accent:#86a875;--soft:#e8efd9;--danger:#b56f62;
+}
+html{background:#eaf0df}
+body{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 8% 7%,rgba(255,255,230,.95) 0 2%,transparent 22%),
+    radial-gradient(ellipse at 92% 18%,rgba(255,238,190,.55),transparent 25%),
+    radial-gradient(ellipse at 50% 100%,rgba(190,214,158,.5),transparent 45%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.12) 0 1px,transparent 1px 5px),
+    #edf1e2;
+  color:var(--ink);
+  font-family:"Hiragino Maru Gothic ProN","Yu Gothic UI","Meiryo",system-ui,sans-serif;
+}
+header{
+  isolation:isolate;
+  position:relative;
+  overflow:hidden;
+  padding:27px 18px 22px;
+  border:0;
+  border-bottom:5px solid #c9d9b4;
+  background:
+    radial-gradient(ellipse at 18% 18%,#fff9d9 0 7%,transparent 7.5%),
+    linear-gradient(180deg,#bfe0d1 0%,#d7e9d0 57%,#e8edc9 58%,#d4e2b9 100%);
+}
+header:before{
+  content:"☁️";
+  position:absolute;z-index:-1;left:8%;top:8px;font-size:38px;opacity:.8;
+  animation:cloudFloat 8s ease-in-out infinite;
+}
+header:after{
+  content:"🌳  🩰  🦢  🤍";
+  position:absolute;right:5%;bottom:12px;font-size:23px;letter-spacing:3px;
+  opacity:.9;animation:gentleSway 4.5s ease-in-out infinite;pointer-events:none;
+}
+header .wrap{position:relative;z-index:1}
+header .wrap:before{
+  content:"✦  LITTLE ISLAND KITCHEN  ✦";
+  display:inline-block;
+  margin:0 0 9px;padding:5px 12px;
+  border:1px solid rgba(113,145,103,.25);border-radius:999px;
+  background:rgba(255,255,238,.65);color:#718667;
+  font-size:9px;font-weight:900;letter-spacing:2px;
+}
+header .wrap>div:first-child{display:none}
+h1{
+  display:table;
+  margin:0 0 7px;padding:5px 17px 7px;
+  border:2px solid rgba(255,255,255,.9);border-radius:18px;
+  background:#fff9e8;color:#657c55;
+  box-shadow:0 4px 0 rgba(119,151,103,.28),inset 0 -3px 0 #f1e8c9;
+  font-size:29px;font-weight:1000;letter-spacing:.035em;
+  text-shadow:0 1px #fff;
+}
+header p{
+  display:table;margin:0;padding:5px 12px;border-radius:999px;
+  background:rgba(255,255,240,.66);color:#6e8060;font-weight:700;
+}
+.stats{position:relative;z-index:2;gap:9px;margin-top:17px}
+.stat{
+  border:2px solid #fff9e8;border-radius:19px;
+  background:linear-gradient(180deg,#fffef3,#f7f2dc);
+  box-shadow:0 4px 0 #c7d8b5,0 6px 12px rgba(93,119,75,.08);
+}
+.stat b{color:#769365;font-size:25px}
+.stat span{color:#899274;font-weight:800}
+main.wrap{padding-top:17px}
+nav{gap:9px;margin:13px 0 17px}
+.navbtn{
+  min-height:48px;padding:10px 7px;
+  border:2px solid #fff9e8;border-radius:17px;
+  background:linear-gradient(180deg,#fffdf1,#f4efd9);
+  color:#687b59;font-size:12px;font-weight:900;
+  box-shadow:0 4px 0 #c9d8b8,0 5px 10px rgba(85,111,70,.07);
+}
+.navbtn.active{
+  transform:translateY(2px);
+  background:linear-gradient(180deg,#e9f2dc,#dce9cb);
+  border-color:#fffef0;color:#58784d;
+  box-shadow:0 2px 0 #b9cda7,inset 0 0 0 1px #c6d9b7;
+}
+.tabs{gap:8px;margin:12px 0 16px}
+.tab,.chip,button{
+  border:2px solid #fff9e8;border-radius:15px;
+  background:linear-gradient(180deg,#fffef4,#f5f0dc);
+  color:#647653;font-weight:800;
+  box-shadow:0 3px 0 #cedcbd;
+}
+.tab{padding:9px 15px}
+.tab.active{
+  background:linear-gradient(180deg,#e9f2dc,#dce9cb);
+  border-color:#fffef0;color:#5f7b50;box-shadow:0 3px 0 #bdcfae;
+}
+.panel{
+  position:relative;overflow:hidden;
+  margin:14px 0;padding:17px;
+  border:2px solid #fff9e8;border-radius:23px;
+  background:linear-gradient(145deg,rgba(255,255,244,.98),rgba(250,248,226,.97));
+  box-shadow:0 5px 0 #d1ddc0,0 8px 18px rgba(85,111,70,.06);
+}
+.panel:before{
+  content:"";position:absolute;top:0;left:18px;right:18px;height:4px;
+  border-radius:0 0 8px 8px;background:linear-gradient(90deg,#d6e6c4,#f1dfaa,#d6e6c4);
+}
+.panel h2{color:#6c855b;font-size:18px;font-weight:1000}
+label{color:#758467;font-weight:900}
+input,select,textarea{
+  border:2px solid #e1e8d5;border-radius:14px;
+  background:#fffef8;color:#59694d;
+  box-shadow:inset 0 2px 3px rgba(104,126,82,.035);
+}
+input:focus,select:focus,textarea:focus{
+  outline:3px solid #d6e6c5;border-color:#a8c393;
+}
+button{font-family:inherit;font-weight:900}
+button:hover,.navbtn:hover,.tab:hover,.chip:hover{
+  transform:translateY(-2px);filter:saturate(1.04);
+}
+button:active,.navbtn:active,.tab:active,.chip:active{
+  transform:translateY(3px) scale(.96);box-shadow:0 0 0 transparent;
+}
+.primary{
+  border:2px solid #f8f7e5;
+  background:linear-gradient(180deg,#9cbd83,#7f9f69);
+  color:#fffef0;
+  box-shadow:0 4px 0 #668656,0 6px 10px rgba(88,118,68,.12);
+  text-shadow:0 1px rgba(70,98,54,.25);
+}
+.primary:hover{background:linear-gradient(180deg,#a8c98e,#88a975)}
+.danger{color:#b16b60}
+.item{
+  border:2px solid #e5e9d6;border-radius:18px;
+  background:linear-gradient(145deg,#fffef8,#f9f7e9);
+  box-shadow:0 3px 0 #e2e8d6;
+}
+.item strong{color:#617650}
+.meta{color:#92967d}
+.pill{
+  border:1px solid #dce7cd;border-radius:999px;
+  background:#edf3e2;color:#748a61;font-weight:800;
+}
+.empty{
+  padding:25px 16px;border:2px dashed #d7e2c9;border-radius:20px;
+  background:#f4f5e8;color:#899478;line-height:1.8;
+}
+#expiryNotice .panel{background:#fff4e7;border-color:#f4dfc6;box-shadow:0 4px 0 #ead7be}
+#expiryNotice .panel:before{background:#eac6a5}
+#autoBackupStatus{background:#eef4e4!important;border:1px dashed #cbdcbb}
+#saveToast{
+  border:2px solid #fff9e8;border-radius:22px;
+  background:linear-gradient(180deg,#fffef1,#eaf2dc);
+  color:#668353;box-shadow:0 5px 0 #c9d9b8,0 10px 25px #66734a22;
+}
+#loadingOverlay{background:rgba(229,239,216,.92);backdrop-filter:blur(4px)}
+.loadingCritter{filter:drop-shadow(0 4px 0 rgba(111,140,88,.18))}
+.loadingText{padding:7px 14px;border:1px solid #d5e3c7;border-radius:999px;background:#fffbea;color:#718760}
+.footer{
+  margin:22px -14px -14px;padding:24px 14px 30px;
+  border-top:4px solid #d2dfbd;
+  background:linear-gradient(180deg,#e5edda,#dce8ce);
+  color:#7b8c6b;font-weight:800;line-height:2;
+}
+@keyframes cloudFloat{0%,100%{transform:translateX(0)}50%{transform:translateX(18px)}}
+@keyframes gentleSway{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-3px)}}
+@media(max-width:390px){
+  header:after{right:2%;font-size:18px}
+  h1{font-size:25px}
+  .navbtn{font-size:11px;min-height:45px}
+}
+@media(prefers-reduced-motion:reduce){
+  header:before,header:after{animation:none}
+}
+
+
+/* Reference-inspired pocket menu layout */
+.island-top-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 13px}
+.home-card,.category-card,.stock-shelf{
+  border:2px solid #fff;border-radius:22px;padding:13px;
+  background:linear-gradient(160deg,#fffdf1,#f8f1d9);
+  box-shadow:0 4px 0 #d4dfc5,0 8px 16px rgba(83,105,67,.08);
+}
+.home-card{background:linear-gradient(155deg,#fff9e7 0%,#f6edcc 100%);position:relative;overflow:hidden}
+.home-card:after{content:"☁️  🫧";position:absolute;right:7px;top:8px;font-size:19px;opacity:.72}
+.mini-label{font-size:9px;font-weight:1000;letter-spacing:1.2px;color:#8b9875}
+.home-date{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:900;margin-top:10px;color:#748363;min-height:25px}.home-date .weekday{display:inline-grid;place-items:center;min-width:27px;height:25px;padding:0 7px;border-radius:999px;background:#fff;color:#718263;box-shadow:0 2px 0 #e5e2ce;font-size:11px}.home-date .full-date{letter-spacing:.2px}
+.home-clock{font-size:29px;font-weight:1000;color:#667a59;line-height:1.3;margin:1px 0}
+.home-message{font-size:10px;color:#8b9278;line-height:1.5}
+.home-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:11px}
+.home-stats div{background:#fffdf3;border-radius:11px;padding:7px 3px;text-align:center;box-shadow:0 2px 0 #e7e4cf}
+.home-stats b{display:block;font-size:18px;color:#7d9a6c}
+.home-stats span{font-size:9px;color:#8d927d;font-weight:800}
+.home-actions{display:grid;gap:6px;margin-top:10px}
+.home-actions button{font-size:10px;padding:8px 4px;border-radius:12px;background:#b5efcf;border-color:#a4e2bd;box-shadow:0 2px 0 #8bcaa8}
+.category-card{background:linear-gradient(155deg,#f2f8e8,#e5f0d8)}
+.category-card h2{font-size:14px;margin:8px 0 10px;color:#657b55}
+.category-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.category-tile{min-width:0;aspect-ratio:1/1;border:0!important;border-radius:18px!important;padding:7px 3px!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;box-shadow:0 4px 0 rgba(96,117,78,.18),0 5px 10px rgba(85,105,68,.1)!important}
+.category-tile span{font-size:28px;filter:drop-shadow(0 2px 1px #6b795222)}
+.category-tile b{font-size:10px;color:#65735a}
+.category-tile.mint{background:#9cebd5!important}
+.category-tile.peach{background:#ffc49e!important}
+.category-tile.lemon{background:#ffe28e!important}
+.category-tile.lilac{background:#d7d2fa!important}
+.stock-shelf{padding:14px;background:linear-gradient(180deg,#fffef5,#fbf7e9)}
+.shelf-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shelf-heading h2{font-size:17px;margin:3px 0 0;color:#6b805b}
+.shelf-heading .primary{font-size:11px;padding:8px 12px}
+.quick-foods{display:flex;gap:6px;overflow-x:auto;padding:5px 1px 10px;scrollbar-width:none}
+.quick-foods::-webkit-scrollbar{display:none}
+.quick-foods button.food-highlight{background:#b6efd0!important;border-color:#8dd5ae!important}.quick-foods button{white-space:nowrap;font-size:10px;padding:7px 10px;border-radius:999px;background:#fff;border:1px solid #e2e9d7;box-shadow:0 2px 0 #dfe6d5}
+#stockList .item{display:grid;grid-template-columns:42px minmax(0,1fr);gap:0 9px;align-items:center;padding:11px 12px;margin:8px 0;border-radius:16px;background:#fff;box-shadow:0 3px 0 #e2e8d8}
+#stockList .food-stamp{grid-row:1/4;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#edf0e8;font-size:23px}
+#stockList .itemtop{display:flex;align-items:center;gap:5px}
+#stockList .itemtop strong{font-size:13px}
+#stockList .itemtop button{font-size:9px;padding:6px 7px;margin-left:auto}
+#stockList .meta{grid-column:2;font-size:10px}
+#stockList .pills{grid-column:2}
+#stockList .pill{font-size:9px}
+@media(max-width:390px){
+ .island-top-grid{gap:7px}.home-card,.category-card{padding:10px}
+ .category-tile span{font-size:25px}.home-actions button{font-size:9px}
+}
+
+
+.daily-date-panel{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 12px;padding:12px 17px;min-height:92px;border-radius:22px;border:2px solid #fff;background:linear-gradient(110deg,#fff9e8 0%,#f8f0d2 55%,#fff8e8 100%);box-shadow:0 4px 0 #d9e1c9,0 8px 18px rgba(90,110,72,.08)}
+.daily-date-left{display:flex;flex-direction:column;gap:5px}
+.daily-time{font-size:34px;line-height:1;font-weight:1000;letter-spacing:1px;color:#65765b;font-variant-numeric:tabular-nums}
+.daily-date-line{display:flex;align-items:center;gap:9px;font-size:13px;font-weight:900;color:#7c806b}
+.daily-weekday{display:inline-grid;place-items:center;min-width:28px;height:25px;padding:0 7px;border-radius:999px;background:#fff;color:#718263;box-shadow:0 2px 0 #e5e2ce}
+.daily-date-leaf{font-size:35px;animation:leafDrift 5s ease-in-out infinite}
+@media(max-width:390px){.daily-date-panel{min-height:84px;padding:10px 14px}.daily-time{font-size:31px}}
+
+
+/* French country × English cottage garden redesign */
+:root{
+  --bg:#fbf7f0;
+  --panel:#fffdf9;
+  --ink:#65544c;
+  --muted:#9b877b;
+  --line:#eadbd2;
+  --accent:#9b716d;
+  --soft:#f5e9e4;
+  --danger:#ad6b64;
+}
+body{
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 12px 12px,rgba(194,151,151,.13) 1.2px,transparent 1.7px),
+    radial-gradient(circle at 30px 30px,rgba(139,158,126,.12) 1px,transparent 1.6px);
+  background-size:42px 42px;
+  color:var(--ink);
+  font-family:"Hiragino Mincho ProN","Yu Mincho",Georgia,"Noto Serif JP",serif;
+  letter-spacing:.025em;
+}
+header{
+  background:
+    linear-gradient(90deg,rgba(255,253,248,.91),rgba(250,241,235,.92)),
+    repeating-linear-gradient(45deg,transparent 0 9px,rgba(186,139,136,.07) 9px 10px);
+  border-bottom:1px solid #e8d7ce;
+  padding:25px 18px 21px;
+}
+header .wrap:before{
+  content:"✿  ❀  ✿";
+  display:block;
+  color:#b78383;
+  font-size:13px;
+  letter-spacing:7px;
+  margin-bottom:7px;
+}
+header .wrap>div:first-child{color:#87947a!important;letter-spacing:3px!important}
+h1{color:#8f6866;font-family:Georgia,"Yu Mincho",serif;font-weight:500;letter-spacing:.06em}
+header p{color:#9b8277}
+.wrap{max-width:760px}
+.daily-date-panel{
+  background:
+    radial-gradient(circle at 14px 14px,rgba(190,139,143,.14) 1px,transparent 1.5px),
+    #fffaf5!important;
+  background-size:28px 28px!important;
+  border:1px solid #e8d5cd!important;
+  border-radius:17px!important;
+  box-shadow:0 3px 0 #efdfd7!important;
+  color:#745b53!important;
+  position:relative;
+}
+.daily-date-panel:after{
+  content:"❀";
+  position:absolute;right:58px;top:8px;
+  color:#c28e91;font-size:15px;opacity:.8;
+}
+.daily-time{color:#8f6866!important;font-family:Georgia,serif!important;font-weight:500!important}
+.daily-weekday{background:#e9eee3!important;color:#78866d!important;box-shadow:none!important}
+.daily-date-leaf{filter:saturate(.65)}
+nav{gap:8px}
+.navbtn,.tab,.chip,button{
+  border:1px solid #e7d8cf;
+  border-radius:12px;
+  background:#fffdf9;
+  color:#765f56;
+  box-shadow:0 2px 0 #efe3dc;
+  font-family:inherit;
+  font-weight:500;
+}
+.navbtn.active,.tab.active{
+  background:#f2e5df;
+  border-color:#d9bdb5;
+  color:#895f60;
+  box-shadow:0 2px 0 #e5d1c9;
+}
+.panel,.home-card,.category-card,.stock-shelf{
+  background-color:rgba(255,253,249,.96)!important;
+  border:1px solid #e8d9d0!important;
+  border-radius:16px!important;
+  box-shadow:0 3px 0 rgba(222,202,190,.42)!important;
+}
+.panel h2,.category-card h2,.shelf-heading h2{color:#876764!important}
+.mini-label{color:#87947a!important;letter-spacing:.12em}
+.home-card{
+  background:
+    radial-gradient(circle at 10px 10px,rgba(190,143,145,.11) 1px,transparent 1.5px),
+    #fffaf5!important;
+  background-size:25px 25px!important;
+}
+.home-card:before{content:"❀  ✿  ❀";color:#bc8d8b;letter-spacing:5px}
+.category-card{background:#fbfaf3!important}
+.category-tile{border-radius:13px!important;border:1px solid #e8d9cf!important;box-shadow:none!important}
+.category-tile.mint{background:#edf1e7!important}
+.category-tile.peach{background:#f8ece5!important}
+.category-tile.lemon{background:#f8f1df!important}
+.category-tile.lilac{background:#f1e9e7!important}
+.stock-shelf{background:#fffdf9!important}
+.item{
+  background:#fffefa!important;
+  border:1px solid #eaded5!important;
+  border-radius:12px!important;
+  box-shadow:0 1px 0 rgba(228,211,201,.35);
+}
+.pill{background:#edf0e7!important;color:#78836e!important}
+input,select,textarea{
+  border:1px solid #e5d5cc!important;
+  border-radius:10px!important;
+  background:#fffefa!important;
+  color:#65544c!important;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid #ead1cb!important}
+.primary{
+  background:#a77976!important;
+  color:#fffaf6!important;
+  border-color:#a77976!important;
+  box-shadow:0 2px 0 #8f6663!important;
+}
+.danger{color:#a96963!important}
+.empty{background:#f7f0e9!important;color:#9a8277!important}
+#saveToast{
+  background:#fffaf5!important;color:#80645d!important;
+  border:1px solid #e6d2c9!important;box-shadow:0 3px 0 #eadbd3!important;
+}
+#loadingOverlay{background:rgba(251,247,240,.92)!important}
+.footer{color:#a18c80!important}
+
+</style>
+</head>
+<body>
+<header><div class="wrap" style="padding:0"><div style="font-size:11px;letter-spacing:2px;color:#74876a">🍀 MY LITTLE KITCHEN</div><h1>My Kitchen ♡</h1><p>食材をしまって、レシピを集めて、今日もおいしく。</p></div></header>
+<main class="wrap">
+<div class="daily-date-panel" aria-label="今日の日付と時刻">
+  <div class="daily-date-left">
+    <div class="daily-time" id="topClock">--:--</div>
+    <div class="daily-date-line"><span class="daily-weekday" id="topWeekday">--</span><span id="topFullDate">日付を読み込み中</span></div>
+  </div>
+  <div class="daily-date-leaf" aria-hidden="true">🫧</div>
+</div>
+<nav>
+<button class="navbtn active" data-page="stock">🥬 食材一覧</button>
+<button class="navbtn" data-page="add">＋ 食材追加</button>
+<button class="navbtn" data-page="shopping">🛒 買い物</button>
+<button class="navbtn" data-page="recipes">📖 レシピ帳</button>
+<button class="navbtn" data-page="freezer">❄ 冷凍カレンダー</button>
+<button class="navbtn" data-page="menu">🍳 献立提案</button>
+<button class="navbtn" data-page="backup">⚙ データ保存</button>
+</nav>
+<section id="page-stock">
+<div class="island-top-grid">
+  <div class="home-card">
+    <div class="mini-label">🏡 MY KITCHEN HOME</div>
+    <div class="home-date" id="homeDate">きょうも おいしい一日</div>
+    <div class="home-clock" id="homeClock">🫧</div>
+    <div class="home-message">キッチンのようすを のぞいてみよう</div>
+    <div class="home-stats">
+      <div><b id="countStock">0</b><span>ぜんぶ</span></div>
+      <div><b id="countFridge">0</b><span>れいぞう</span></div>
+      <div><b id="countFreezer">0</b><span>れいとう</span></div>
+    </div>
+    <div class="home-actions">
+      <button type="button" onclick="setPage('add')">＋ 食材をしまう</button>
+      <button type="button" onclick="setPage('menu')">🍳 献立を考える</button>
+    </div>
+  </div>
+  <div class="category-card">
+    <div class="mini-label">🧺 しゅるいをえらぶ</div>
+    <h2>なにを見にいく？</h2>
+    <div class="category-grid">
+      <button class="category-tile mint" data-quick-category="野菜"><span>🥬</span><b>やさい</b></button>
+      <button class="category-tile peach" data-quick-category="肉"><span>🥩</span><b>おにく</b></button>
+      <button class="category-tile lemon" data-quick-category="その他"><span>🥚</span><b>たまご・ほか</b></button>
+      <button class="category-tile lilac" data-quick-category="すべて"><span>🧺</span><b>ぜんぶ</b></button>
+    </div>
+  </div>
+</div>
+<div class="stock-shelf">
+  <div class="shelf-heading">
+    <div><div class="mini-label">🍀 YOUR PANTRY</div><h2>食材のポケット</h2></div>
+    <button class="primary" type="button" onclick="setPage('add')">＋ 追加</button>
+  </div>
+  <div class="tabs"><button class="tab active" data-kind="料理用">🍳 料理用</button><button class="tab" data-kind="お菓子用">🧁 お菓子用</button></div>
+  <div class="quick-foods">
+    <button data-food-filter="豚肉">🐷 豚肉</button><button data-food-filter="鶏肉">🐔 鶏肉</button><button data-food-filter="牛肉">🐮 牛肉</button><button data-food-filter="ミンチ">🍖 ミンチ</button>
+    <button data-food-filter="キャベツ">🥬 キャベツ</button><button data-food-filter="白菜">🥬 白菜</button><button data-food-filter="人参">🥕 にんじん</button><button data-food-filter="玉ねぎ">🧅 たまねぎ</button>
+  </div>
+  <div class="row"><select id="stockCategory"><option value="すべて">すべての分類</option><option>肉</option><option>野菜</option><option>その他</option></select><select id="stockLocation"><option value="すべて">すべての保存場所</option><option>冷蔵</option><option>冷凍</option><option>常温</option></select></div>
+  <div id="expiryNotice"></div><div id="stockList"></div>
+</div>
+</section>
+<section id="page-add" class="hidden">
+<div class="tabs"><button class="tab active" data-kind="料理用">🍳 料理用</button><button class="tab" data-kind="お菓子用">🧁 お菓子用</button></div>
+<div class="panel"><h2 id="addHeading">食材を追加</h2><div class="muted">よく買う食材から選ぶか、自由に入力してね。</div><div id="stapleChips" class="chips"></div>
+<label>食材名</label><input id="foodName" placeholder="例：鮭、トマト、きのこ">
+<label>分類</label><select id="foodCategory"><option value="肉">肉・加工肉</option><option value="野菜">野菜</option><option value="その他">その他</option></select>
+<label>保存場所</label><select id="foodLocation"><option>冷蔵</option><option>冷凍</option><option>常温</option></select>
+<label>購入日</label><input id="purchaseDate" type="date">
+<div id="frozenDateWrap" class="hidden"><label>冷凍した日</label><input id="frozenDate" type="date"><div class="muted">冷凍庫に入れた日を記録するよ。冷凍保存の食材はカレンダーにも表示されます。</div></div>
+<label>賞味期限・消費期限（任意）</label><input id="expiryDate" type="date">
+<button class="primary" style="width:100%;margin-top:14px" id="addFood">在庫に追加 ♡</button></div>
+</section>
+<section id="page-shopping" class="hidden">
+<div class="panel"><h2>買い物リスト 🛒</h2><label>用途</label><select id="shopKind"><option>料理用</option><option>お菓子用</option></select><div class="row"><input id="shopName" placeholder="買うものを入力"><button class="primary" id="addShop">追加</button></div><div id="shoppingList"></div></div>
+</section>
+<section id="page-recipes" class="hidden">
+<div class="tabs"><button class="tab active" data-recipe-kind="料理用">🍳 料理レシピ</button><button class="tab" data-recipe-kind="お菓子用">🧁 お菓子レシピ</button></div>
+<div class="panel"><h2>レシピを登録</h2><label>料理名</label><input id="recipeName" placeholder="例：レモンパウンドケーキ"><label>材料・分量</label><textarea id="recipeIngredients" placeholder="バター 100g&#10;薄力粉 100g"></textarea><label>作り方</label><textarea id="recipeSteps" placeholder="作り方を入力"></textarea><button class="primary" style="width:100%;margin-top:12px" id="saveRecipe">レシピを保存 ♡</button></div><div id="recipeList"></div>
+</section>
+<section id="page-freezer" class="hidden">
+<div class="panel"><h2>冷凍カレンダー ❄</h2><p class="muted">冷凍庫に入れた日ごとに、食材をまとめて確認できます。</p>
+<div class="row"><button id="prevMonth">‹ 前の月</button><strong id="calendarTitle" style="text-align:center"></strong><button id="nextMonth">次の月 ›</button></div>
+<div id="freezerCalendar" style="margin-top:12px"></div>
+</div>
+<div class="panel"><h2>冷凍した食材の記録</h2><div id="freezerLog"></div></div>
+</section>
+<section id="page-menu" class="hidden">
+<div class="panel"><h2>今日の献立を考える 🍽</h2><label>献立のテーマ</label><select id="menuType"><option>今日の夕飯</option><option>簡単・時短料理</option><option>食材使い切り</option></select><p class="muted">登録中の料理用食材を使って、メイン・副菜・汁物の献立を相談できるよ。</p><div id="menuIngredients" class="chips"></div><button class="primary" id="copyIngredients" style="width:100%">在庫食材をコピー</button><p class="muted">コピーした食材をChatGPTに貼り付けて「メイン・副菜・汁物を考えて」と送ってね。</p></div>
+</section>
+<section id="page-backup" class="hidden">
+<div class="panel"><h2>データ保存・バックアップ</h2><p class="muted">在庫・レシピ・買い物リストを変更するたびに、このブラウザ内へ自動保存するよ♡（端末変更やデータ消去に備えて、下のバックアップも定期的に保存してね）</p><p id="autoBackupStatus" class="muted" style="background:#f7f3ed;border-radius:10px;padding:10px">自動保存：この端末のブラウザに保存します</p><p class="muted">下のボタンは、端末の故障やブラウザのデータ消去に備えて、別の場所にも保存しておくためのバックアップファイルだよ。</p><button class="primary" id="exportData" style="width:100%">バックアップファイルを保存</button><label>バックアップを復元</label><input id="importFile" type="file" accept="application/json"><button class="danger" id="clearData" style="width:100%;margin-top:14px">すべてのデータを削除</button></div>
+</section>
+<div class="footer">♡ My Kitchen · Cooking & Baking ♡<br>この端末のブラウザに自動保存。ときどきバックアップファイルも保存してね。</div>
+</main>
+<div id="saveToast" role="status" aria-live="polite">🫧 保存できたよ！</div>
+<div id="loadingOverlay" class="hidden" aria-hidden="true"><div class="loadingCritter">🐿️</div><div class="loadingText">キッチンを準備中…</div></div>
+<script>
+const KEY='my-kitchen-v1';
+const AUTO_BACKUP_KEY='my-kitchen-auto-backup-v1';
+const cooking=['豚肉','鶏肉','牛肉','ミンチ','ウインナー','ベーコン','卵','キャベツ','白菜','こまつな','菊な','人参','かぼちゃ','なすび','さつまいも','じゃがいも','玉ねぎ','ごぼう','バター'];
+const baking=['バター','卵','薄力粉','強力粉','米粉','砂糖','粉糖','グラニュー糖','生クリーム','牛乳','クリームチーズ','チョコレート','ココア','ベーキングパウダー','ドライイースト','バニラエッセンス','レモン'];
+let data={stock:[],shopping:[],recipes:[]},kind='料理用',recipeKind='料理用',page='stock';
+let calendarMonth=new Date(new Date().getFullYear(),new Date().getMonth(),1);
+function load(){
+  try{
+    const saved=localStorage.getItem(KEY);
+    const backup=localStorage.getItem(AUTO_BACKUP_KEY);
+    const x=saved?JSON.parse(saved):(backup?JSON.parse(backup):null);
+    if(x&&typeof x==='object')data={...data,...x};
+    // 古い版の自動バックアップがあれば、メイン保存先へ引き継いでから重複分を整理
+    if(!saved&&backup)localStorage.setItem(KEY,backup);
+    if(localStorage.getItem(KEY))localStorage.removeItem(AUTO_BACKUP_KEY);
+  }catch(e){
+    try{
+      const backup=JSON.parse(localStorage.getItem(AUTO_BACKUP_KEY)||'null');
+      if(backup&&typeof backup==='object'){data={...data,...backup};localStorage.setItem(KEY,JSON.stringify(data));localStorage.removeItem(AUTO_BACKUP_KEY);}
+    }catch(_){}
+  }
+}
+function showSaveToast(){
+  const toast=document.getElementById('saveToast');
+  if(!toast)return;
+  toast.classList.remove('show');
+  void toast.offsetWidth;
+  toast.classList.add('show');
+}
+function showLoading(){
+  const overlay=document.getElementById('loadingOverlay');
+  if(!overlay)return;
+  overlay.classList.remove('hidden');
+  overlay.setAttribute('aria-hidden','false');
+  window.setTimeout(()=>{overlay.classList.add('hidden');overlay.setAttribute('aria-hidden','true')},520);
+}
+function persist(){
+  const snapshot=JSON.stringify(data);
+  try{localStorage.setItem(KEY,snapshot);}
+  catch(e){alert('保存容量がいっぱいかもしれません。バックアップを保存してから、不要なデータを整理してね。');return;}
+  const status=document.getElementById('autoBackupStatus');
+  if(status){const now=new Date();status.textContent='✓ この端末に自動保存済み：'+now.toLocaleString('ja-JP');}
+  render();
+  showSaveToast();
+}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setPage(p){showLoading();page=p;document.querySelectorAll('[id^="page-"]').forEach(x=>x.classList.toggle('hidden',x.id!=='page-'+p));document.querySelectorAll('.navbtn').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render()}
+function setKind(k){kind=k;document.querySelectorAll('#page-stock .tab,#page-add .tab').forEach(x=>x.classList.toggle('active',x.dataset.kind===k));render()}
+function setRecipeKind(k){recipeKind=k;document.querySelectorAll('[data-recipe-kind]').forEach(x=>x.classList.toggle('active',x.dataset.recipeKind===k));render()}
+function render(){
+document.getElementById('countStock').textContent=data.stock.length;
+document.getElementById('countFridge').textContent=data.stock.filter(x=>x.location==='冷蔵').length;
+document.getElementById('countFreezer').textContent=data.stock.filter(x=>x.location==='冷凍').length;
+const cat=document.getElementById('stockCategory')?.value||'すべて',loc=document.getElementById('stockLocation')?.value||'すべて';
+const today=new Date().toISOString().slice(0,10);
+let near=data.stock.filter(x=>x.expiry&&x.expiry<=today);
+document.getElementById('expiryNotice').innerHTML=near.length?`<div class="panel"><b>期限の確認が必要な食材</b><div class="muted">${near.map(x=>esc(x.name)+'（'+(x.expiry<today?'期限超過':'本日期限')+'）').join('、')}</div></div>`:'';
+let arr=data.stock.filter(x=>x.kind===kind&&(cat==='すべて'||x.category===cat)&&(loc==='すべて'||x.location===loc)).sort((a,b)=>(a.expiry||'9999').localeCompare(b.expiry||'9999'));
+document.getElementById('stockList').innerHTML=arr.length?arr.map(x=>{const n=x.name||'';const emoji=/豚/.test(n)?'🐷':/鶏/.test(n)?'🐔':/牛/.test(n)?'🐮':/ミンチ/.test(n)?'🍖':/卵/.test(n)?'🥚':/キャベツ|白菜|小松菜|こまつな|菊な/.test(n)?'🥬':/人参|にんじん/.test(n)?'🥕':/玉ねぎ/.test(n)?'🧅':/かぼちゃ/.test(n)?'🎃':/なす/.test(n)?'🍆':/じゃがいも|さつまいも/.test(n)?'🥔':/ごぼう/.test(n)?'🌱':/バター/.test(n)?'🧈':'🍀';return `<div class="item"><div class="food-stamp">${emoji}</div><div class="itemtop"><strong>${esc(x.name)}</strong><button class="danger" data-delete-stock="${x.id}">使い切った</button></div><div class="pills"><span class="pill">${esc(x.kind)}</span><span class="pill">${esc(x.category)}</span><span class="pill">${esc(x.location)}</span></div><div class="meta">購入日：${esc(x.purchase||'未登録')}　期限：${esc(x.expiry||'未登録')}</div></div>`}).join(''):'<div class="empty">この分類の食材はまだありません。<br>「食材追加」から登録してね ♡</div>';
+document.getElementById('shoppingList').innerHTML=data.shopping.length?data.shopping.map(x=>`<div class="item"><div class="itemtop"><div><strong>${esc(x.name)}</strong><div class="meta">${esc(x.kind)}</div></div><div><button data-bought="${x.id}">購入済み</button> <button class="danger" data-delete-shop="${x.id}">削除</button></div></div></div>`).join(''):'<div class="empty">買うものはまだありません。</div>';
+let rs=data.recipes.filter(x=>x.kind===recipeKind);
+document.getElementById('recipeList').innerHTML=rs.length?rs.map(x=>`<div class="item"><div class="itemtop"><strong>${esc(x.name)}</strong><button class="danger" data-delete-recipe="${x.id}">削除</button></div><p><b>材料・分量</b><br>${esc(x.ingredients).replace(/\n/g,'<br>')}</p><p><b>作り方</b><br>${esc(x.steps).replace(/\n/g,'<br>')}</p></div>`).join(''):'<div class="empty">保存したレシピはまだありません。</div>';
+document.getElementById('menuIngredients').innerHTML=data.stock.filter(x=>x.kind==='料理用').map(x=>`<span class="pill">${esc(x.name)}</span>`).join('')||'<span class="muted">料理用の在庫がありません</span>';
+renderFreezerCalendar();
+}
+function localISO(d){const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return `${y}-${m}-${day}`}
+function renderFreezerCalendar(){
+ const title=document.getElementById('calendarTitle');if(!title)return;
+ const y=calendarMonth.getFullYear(),m=calendarMonth.getMonth();
+ title.textContent=`${y}年 ${m+1}月`;
+ const first=new Date(y,m,1),start=(first.getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ const entries=data.stock.filter(x=>x.location==='冷凍'&&x.frozenDate);
+ const byDate={};entries.forEach(x=>(byDate[x.frozenDate]??=[]).push(x));
+ let html='<div style="display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:11px;color:var(--muted)">'+['月','火','水','木','金','土','日'].map(d=>`<div style="padding:6px 0">${d}</div>`).join('');
+ for(let i=0;i<start;i++)html+='<div></div>';
+ for(let day=1;day<=days;day++){
+  const key=localISO(new Date(y,m,day)),names=byDate[key]||[],isToday=key===localISO(new Date());
+  html+=`<div style="min-height:68px;border:1px solid var(--line);border-radius:9px;padding:5px 2px;background:${names.length?'#f1e9df':'white'};${isToday?'outline:2px solid #a58b70;':''}"><div style="font-weight:700;color:var(--ink)">${day}</div>${names.slice(0,2).map(x=>`<div style="font-size:9px;line-height:1.25;margin-top:3px;overflow-wrap:anywhere;color:#705a45">${esc(x.name)}</div>`).join('')}${names.length>2?`<div style="font-size:9px">＋${names.length-2}</div>`:''}</div>`;
+ }
+ html+='</div>';document.getElementById('freezerCalendar').innerHTML=html;
+ const sorted=entries.sort((a,b)=>b.frozenDate.localeCompare(a.frozenDate));
+ const grouped={};sorted.forEach(x=>(grouped[x.frozenDate]??=[]).push(x));
+ const logs=Object.entries(grouped);
+ document.getElementById('freezerLog').innerHTML=logs.length?logs.map(([date,items])=>{const elapsed=Math.max(0,Math.floor((new Date(localISO(new Date()))-new Date(date+'T00:00:00'))/86400000));return `<div class="item"><strong>${date.replaceAll('-','年').replace(/年(\\d+)年/,'年$1月').replace(/年(\\d+)$/,'年$1日')}</strong><div class="meta">冷凍してから ${elapsed} 日</div>${items.map(x=>`<div style="padding-top:7px">❄ ${esc(x.name)} <span class="muted">(${esc(x.kind)})</span></div>`).join('')}</div>`}).join(''):'<div class="empty">冷凍した食材はまだありません。<br>食材追加で保存場所を「冷凍」にして登録してね。</div>';
+}
+function setupChips(){document.getElementById('stapleChips').innerHTML=(kind==='料理用'?cooking:baking).map(n=>`<button class="chip" data-staple="${esc(n)}">＋${esc(n)}</button>`).join('')}
+document.addEventListener('click',e=>{
+const t=e.target.closest('button');if(!t)return;
+if(t.dataset.page)setPage(t.dataset.page);
+if(t.dataset.kind)setKind(t.dataset.kind);
+if(t.dataset.recipeKind)setRecipeKind(t.dataset.recipeKind);
+if(t.dataset.staple){document.getElementById('foodName').value=t.dataset.staple;document.getElementById('foodCategory').value=(['豚肉','鶏肉','牛肉','ミンチ','ウインナー','ベーコン'].includes(t.dataset.staple)?'肉':(['卵','バター'].includes(t.dataset.staple)?'その他':'野菜'))}
+if(t.dataset.deleteStock){data.stock=data.stock.filter(x=>x.id!==t.dataset.deleteStock);persist()}
+if(t.dataset.deleteShop){data.shopping=data.shopping.filter(x=>x.id!==t.dataset.deleteShop);persist()}
+if(t.dataset.bought){const x=data.shopping.find(x=>x.id===t.dataset.bought);if(x){data.shopping=data.shopping.filter(y=>y.id!==x.id);data.stock.push({id:crypto.randomUUID(),name:x.name,kind:x.kind,category:'その他',location:'常温',purchase:new Date().toISOString().slice(0,10),expiry:''});persist()}}
+if(t.dataset.deleteRecipe){data.recipes=data.recipes.filter(x=>x.id!==t.dataset.deleteRecipe);persist()}
+});
+document.querySelectorAll('#stockCategory,#stockLocation').forEach(x=>x.addEventListener('change',render));
+document.querySelectorAll('#page-add .tab').forEach(x=>x.addEventListener('click',()=>{setKind(x.dataset.kind);setupChips()}));
+document.querySelectorAll('#page-stock .tab').forEach(x=>x.addEventListener('click',()=>setKind(x.dataset.kind)));
+document.querySelectorAll('[data-recipe-kind]').forEach(x=>x.addEventListener('click',()=>setRecipeKind(x.dataset.recipeKind)));
+document.getElementById('foodLocation').addEventListener('change',()=>{const frozen=document.getElementById('foodLocation').value==='冷凍';document.getElementById('frozenDateWrap').classList.toggle('hidden',!frozen);if(frozen&&!document.getElementById('frozenDate').value)document.getElementById('frozenDate').value=new Date().toISOString().slice(0,10)});
+document.getElementById('addFood').onclick=()=>{const name=document.getElementById('foodName').value.trim();if(!name)return alert('食材名を入力してね');const location=document.getElementById('foodLocation').value;const frozenDate=location==='冷凍'?(document.getElementById('frozenDate').value||new Date().toISOString().slice(0,10)):'';data.stock.push({id:crypto.randomUUID(),name,kind,category:document.getElementById('foodCategory').value,location,purchase:document.getElementById('purchaseDate').value,expiry:document.getElementById('expiryDate').value,frozenDate});document.getElementById('foodName').value='';document.getElementById('expiryDate').value='';document.getElementById('frozenDate').value='';document.getElementById('foodLocation').value='冷蔵';document.getElementById('frozenDateWrap').classList.add('hidden');persist();setPage('stock')};
+document.getElementById('addShop').onclick=()=>{const name=document.getElementById('shopName').value.trim();if(!name)return;data.shopping.push({id:crypto.randomUUID(),name,kind:document.getElementById('shopKind').value});document.getElementById('shopName').value='';persist()};
+document.getElementById('saveRecipe').onclick=()=>{const name=document.getElementById('recipeName').value.trim();if(!name)return alert('レシピ名を入力してね');data.recipes.unshift({id:crypto.randomUUID(),name,kind:recipeKind,ingredients:document.getElementById('recipeIngredients').value,steps:document.getElementById('recipeSteps').value});document.getElementById('recipeName').value='';document.getElementById('recipeIngredients').value='';document.getElementById('recipeSteps').value='';persist()};
+document.getElementById('exportData').onclick=async()=>{
+ const blob=new Blob([JSON.stringify(data)],{type:'application/json'});
+ const file=new File([blob],'my-kitchen-backup.json',{type:'application/json'});
+ try{
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],title:'My Kitchen バックアップ'});
+   return;
+  }
+ }catch(err){if(err&&err.name==='AbortError')return;}
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download='my-kitchen-backup.json';document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.stock)||!Array.isArray(x.shopping)||!Array.isArray(x.recipes))throw Error();data=x;persist();alert('バックアップを復元しました')}catch(err){alert('バックアップファイルを読み込めませんでした')}e.target.value=''};
+document.getElementById('clearData').onclick=()=>{if(confirm('在庫・買い物リスト・レシピをすべて削除します。よろしいですか？')){data={stock:[],shopping:[],recipes:[]};persist()}};
+document.getElementById('prevMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()-1,1);renderFreezerCalendar()};
+document.getElementById('nextMonth').onclick=()=>{calendarMonth=new Date(calendarMonth.getFullYear(),calendarMonth.getMonth()+1,1);renderFreezerCalendar()};
+document.getElementById('copyIngredients').onclick=async()=>{const names=data.stock.filter(x=>x.kind==='料理用').map(x=>x.name).join('、');try{await navigator.clipboard.writeText(names);alert('在庫食材をコピーしました')}catch(e){prompt('この食材をコピーしてね',names)}};
+load();document.getElementById('purchaseDate').value=new Date().toISOString().slice(0,10);document.getElementById('frozenDate').value=new Date().toISOString().slice(0,10);setupChips();render();
+
+document.querySelectorAll('[data-quick-category]').forEach(b=>b.addEventListener('click',()=>{
+  const value=b.dataset.quickCategory;
+  document.getElementById('stockCategory').value=value;
+  document.querySelectorAll('[data-food-filter]').forEach(x=>x.classList.remove('selected'));
+  render();
+  document.getElementById('stockList').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+document.querySelectorAll('[data-food-filter]').forEach(b=>b.addEventListener('click',()=>{
+  const name=b.dataset.foodFilter;
+  document.getElementById('stockCategory').value='すべて';
+  const list=document.getElementById('stockList');
+  const rows=[...list.querySelectorAll('.item')];
+  rows.forEach(row=>row.classList.toggle('food-highlight',row.textContent.includes(name)));
+  if(!rows.some(row=>row.textContent.includes(name))) {
+    const hint=document.createElement('div');hint.className='empty';hint.textContent=name+' はまだ登録されていないよ。＋追加から登録してね。';
+    list.prepend(hint);
+  }
+}));
+function updateHomeClock(){
+ const now=new Date();
+ const weekday=['日','月','火','水','木','金','土'][now.getDay()];
+ const fullDate=`${now.getFullYear()}年 ${now.getMonth()+1}月 ${now.getDate()}日`;
+ const timeText=now.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',hour12:false});
+ const date=document.getElementById('homeDate'),clock=document.getElementById('homeClock');
+ const topDate=document.getElementById('topFullDate'),topDay=document.getElementById('topWeekday'),topTime=document.getElementById('topClock');
+ if(date)date.innerHTML=`<span class="weekday">${weekday}</span><span class="full-date">${fullDate}</span>`;
+ if(clock)clock.textContent=timeText;
+ if(topDate)topDate.textContent=fullDate;
+ if(topDay)topDay.textContent=weekday;
+ if(topTime)topTime.textContent=timeText;
+}
+updateHomeClock();
+setInterval(updateHomeClock, 10000);
+
+</script>
+</body></html>
